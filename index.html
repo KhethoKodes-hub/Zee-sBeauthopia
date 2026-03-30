@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Zee's Beauthopia | Wig & Beauty Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Italiana&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #c9a84c;
+            --gold-light: #e8cc87;
+            --rose: #d4607a;
+            --deep: #0a0612;
+            --plum: #1a0a2e;
+            --glass: rgba(255,255,255,0.07);
+            --glass-border: rgba(255,255,255,0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--deep);
+            color: #f0e8ff;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom cursor */
+        .cursor {
+            width: 12px; height: 12px;
+            background: var(--gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+            transition: transform 0.15s ease;
+            mix-blend-mode: difference;
+        }
+        .cursor-ring {
+            width: 36px; height: 36px;
+            border: 1.5px solid var(--gold-light);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99998;
+            transition: all 0.08s linear;
+            opacity: 0.6;
+        }
+        body:hover .cursor { transform: scale(1); }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--plum); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 20px; }
+
+        /* Noise texture overlay */
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9997;
+            opacity: 0.4;
+        }
+
+        /* Glassmorphism base */
+        .glass {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .glass-dark {
+            background: rgba(10,6,18,0.55);
+            border: 1px solid rgba(201,168,76,0.2);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+
+        /* Typography */
+        .font-display { font-family: 'Cormorant Garamond', serif; }
+        .font-italiana { font-family: 'Italiana', serif; }
+
+        /* ─── Navigation ─── */
+        nav.main-nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(10,6,18,0.7);
+            border-bottom: 1px solid rgba(201,168,76,0.15);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            transition: all 0.4s ease;
+        }
+        nav.main-nav.scrolled {
+            background: rgba(10,6,18,0.92);
+            border-bottom-color: rgba(201,168,76,0.3);
+        }
+
+        .nav-link-item {
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            font-weight: 500;
+            color: rgba(240,232,255,0.7);
+            transition: color 0.3s ease;
+            position: relative;
+            padding-bottom: 2px;
+        }
+        .nav-link-item::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; left: 0;
+            width: 0; height: 1px;
+            background: linear-gradient(90deg, var(--gold), var(--rose));
+            transition: width 0.3s ease;
+        }
+        .nav-link-item:hover { color: var(--gold-light); }
+        .nav-link-item:hover::after { width: 100%; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold) 0%, #a8782e 50%, var(--rose) 100%);
+            background-size: 200% auto;
+            transition: background-position 0.4s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        .btn-primary:hover {
+            background-position: right center;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+        }
+
+        .btn-ghost {
+            border: 1px solid rgba(201,168,76,0.4);
+            color: var(--gold-light);
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-ghost::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(212,96,122,0.1));
+            transform: translateX(-100%);
+            transition: transform 0.35s ease;
+        }
+        .btn-ghost:hover::before { transform: translateX(0); }
+        .btn-ghost:hover { border-color: var(--gold); box-shadow: 0 0 20px rgba(201,168,76,0.2); }
+
+        /* ─── Hero Section ─── */
+        .hero-section {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute; inset: 0;
+            background:
+                linear-gradient(135deg, rgba(10,6,18,0.88) 0%, rgba(26,10,46,0.75) 40%, rgba(10,6,18,0.92) 100%),
+                url('./assets/wig.png') center/cover no-repeat;
+            transform: scale(1.05);
+            transition: transform 8s ease;
+        }
+        .hero-section:hover .hero-bg { transform: scale(1.0); }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.12) 0%, transparent 60%),
+                        radial-gradient(ellipse at 80% 20%, rgba(212,96,122,0.1) 0%, transparent 50%);
+        }
+
+        /* Floating orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.25;
+            animation: orbFloat 8s ease-in-out infinite;
+        }
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -20px) scale(1.05); }
+            66% { transform: translate(-20px, 15px) scale(0.95); }
+        }
+
+        /* Gold shimmer text */
+        .shimmer-text {
+            background: linear-gradient(90deg, var(--gold) 0%, #fff5d4 30%, var(--gold-light) 50%, #fff5d4 70%, var(--gold) 100%);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s linear infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 300% center; }
+        }
+
+        /* Vertical marquee text (decorative) */
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            opacity: 0.35;
+            color: var(--gold-light);
+        }
+
+        /* Reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* ─── Service Cards ─── */
+        .service-card-new {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+        }
+        .service-card-new:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,168,76,0.3);
+        }
+
+        .service-card-new .card-bg {
+            position: absolute; inset: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.6s ease, filter 0.4s ease;
+            filter: brightness(0.45) saturate(0.8);
+        }
+        .service-card-new:hover .card-bg {
+            transform: scale(1.08);
+            filter: brightness(0.35) saturate(0.6);
+        }
+
+        .service-card-new .card-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(10,6,18,0.95) 0%, rgba(10,6,18,0.4) 50%, transparent 100%);
+            transition: all 0.4s ease;
+        }
+        .service-card-new:hover .card-overlay {
+            background: linear-gradient(to top, rgba(10,6,18,0.98) 0%, rgba(26,10,46,0.6) 60%, rgba(201,168,76,0.05) 100%);
+        }
+
+        .service-card-new .card-content {
+            position: relative;
+            z-index: 2;
+            padding: 2rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .service-card-new .card-icon {
+            width: 48px; height: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--gold), var(--rose));
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 1rem;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        .service-card-new:hover .card-icon {
+            opacity: 1;
+            transform: translateY(0);
+            box-shadow: 0 8px 25px rgba(201,168,76,0.4);
+        }
+
+        .service-card-new .card-tag {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.4rem;
+            opacity: 0.8;
+        }
+
+        .service-card-new .card-desc {
+            font-size: 0.85rem;
+            color: rgba(240,232,255,0.7);
+            line-height: 1.6;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, opacity 0.4s ease;
+            opacity: 0;
+            margin-top: 0.5rem;
+        }
+        .service-card-new:hover .card-desc {
+            max-height: 100px;
+            opacity: 1;
+        }
+
+        .card-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 600;
+            margin-top: 1rem;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: opacity 0.4s ease 0.1s, transform 0.4s ease 0.1s;
+        }
+        .card-cta .cta-arrow {
+            width: 20px; height: 1px;
+            background: var(--gold);
+            position: relative;
+            transition: width 0.3s ease;
+        }
+        .card-cta .cta-arrow::after {
+            content: '';
+            position: absolute;
+            right: 0; top: -3px;
+            width: 6px; height: 6px;
+            border-right: 1px solid var(--gold);
+            border-top: 1px solid var(--gold);
+            transform: rotate(45deg);
+        }
+        .service-card-new:hover .card-cta {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .service-card-new:hover .card-cta .cta-arrow { width: 40px; }
+
+        /* ─── Values Section ─── */
+        .value-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .value-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(212,96,122,0.05));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .value-card:hover::before { opacity: 1; }
+        .value-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(201,168,76,0.3);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,168,76,0.1);
+        }
+
+        .value-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            font-weight: 300;
+            color: rgba(201,168,76,0.12);
+            line-height: 1;
+            position: absolute;
+            top: 0.5rem; right: 1rem;
+            transition: color 0.4s ease, transform 0.4s ease;
+        }
+        .value-card:hover .value-number {
+            color: rgba(201,168,76,0.25);
+            transform: scale(1.1);
+        }
+
+        /* ─── Section backgrounds ─── */
+        .services-section {
+            position: relative;
+            background: linear-gradient(180deg, var(--deep) 0%, var(--plum) 50%, var(--deep) 100%);
+            padding: 120px 0;
+            overflow: hidden;
+        }
+        .services-section::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: url('https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1400&q=60&auto=format&fit=crop') center/cover no-repeat;
+            opacity: 0.04;
+        }
+
+        .about-section {
+            position: relative;
+            overflow: hidden;
+            padding: 120px 0;
+        }
+        .about-section .about-bg {
+            position: absolute;
+            right: 0; top: 0;
+            width: 55%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&q=80&auto=format&fit=crop') center/cover no-repeat;
+            clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
+            opacity: 0.35;
+        }
+        .about-section .about-bg::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(90deg, var(--deep) 0%, transparent 40%);
+        }
+
+        .values-section {
+            position: relative;
+            padding: 120px 0;
+            background: linear-gradient(135deg, var(--plum) 0%, var(--deep) 100%);
+            overflow: hidden;
+        }
+        .values-section::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: url('https://images.unsplash.com/photo-1571290274554-6a2eaa771e5f?w=1400&q=60&auto=format&fit=crop') center/cover no-repeat;
+            opacity: 0.04;
+        }
+
+        /* Gold divider */
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--rose), transparent);
+            margin: 0 auto;
+            opacity: 0.4;
+        }
+
+        /* Section label */
+        .section-eyebrow {
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .section-eyebrow::before {
+            content: '';
+            display: block;
+            width: 30px; height: 1px;
+            background: linear-gradient(90deg, var(--gold), var(--rose));
+        }
+
+        /* Contact section */
+        .contact-section {
+            position: relative;
+            padding: 120px 0;
+            overflow: hidden;
+        }
+        .contact-section .contact-bg {
+            position: absolute; inset: 0;
+            background: url('https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?w=1400&q=80&auto=format&fit=crop') center/cover no-repeat;
+            opacity: 0.12;
+        }
+        .contact-section::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, var(--deep) 0%, rgba(26,10,46,0.9) 50%, var(--deep) 100%);
+            z-index: 1;
+        }
+        .contact-section > * { position: relative; z-index: 2; }
+
+        .contact-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(201,168,76,0.15);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle at center, rgba(201,168,76,0.06) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .contact-card:hover::before { opacity: 1; }
+        .contact-card:hover {
+            border-color: rgba(201,168,76,0.4);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        /* Social icons */
+        .social-icon {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(201,168,76,0.25);
+            display: flex; align-items: center; justify-content: center;
+            color: rgba(240,232,255,0.6);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .social-icon:hover {
+            background: linear-gradient(135deg, var(--gold), var(--rose));
+            border-color: transparent;
+            color: white;
+            transform: translateY(-4px) rotate(5deg);
+            box-shadow: 0 8px 20px rgba(201,168,76,0.35);
+        }
+
+        /* Stat blocks */
+        .stat-block {
+            text-align: center;
+            padding: 1.5rem;
+            border-right: 1px solid rgba(201,168,76,0.15);
+        }
+        .stat-block:last-child { border-right: none; }
+
+        /* Mobile menu */
+        .mobile-menu-panel {
+            background: rgba(10,6,18,0.96);
+            backdrop-filter: blur(30px);
+            border-bottom: 1px solid rgba(201,168,76,0.15);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .mobile-menu-panel.open { max-height: 500px; }
+
+        /* Line clamp */
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Glow dot */
+        .glow-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 8px var(--gold), 0 0 20px rgba(201,168,76,0.5);
+            display: inline-block;
+        }
+
+        /* Mission/Vision bento */
+        .bento-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+        .bento-card:hover {
+            border-color: rgba(201,168,76,0.25);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+        .bento-card .bento-bg {
+            position: absolute; inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+            transition: opacity 0.4s ease, transform 0.6s ease;
+        }
+        .bento-card:hover .bento-bg {
+            opacity: 0.15;
+            transform: scale(1.04);
+        }
+        .bento-card .bento-content {
+            position: relative; z-index: 2;
+            padding: 2.5rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .about-section .about-bg { display: none; }
+            .vertical-text { display: none; }
+        }
+
+        /* Stagger children */
+        .stagger-children > *:nth-child(1) { transition-delay: 0s; }
+        .stagger-children > *:nth-child(2) { transition-delay: 0.1s; }
+        .stagger-children > *:nth-child(3) { transition-delay: 0.2s; }
+        .stagger-children > *:nth-child(4) { transition-delay: 0.3s; }
+        .stagger-children > *:nth-child(5) { transition-delay: 0.4s; }
+        .stagger-children > *:nth-child(6) { transition-delay: 0.5s; }
+
+        /* Pulse ring for logo */
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(201,168,76,0.4); }
+            70% { box-shadow: 0 0 0 12px rgba(201,168,76,0); }
+            100% { box-shadow: 0 0 0 0 rgba(201,168,76,0); }
+        }
+        .pulse-ring { animation: pulseRing 2.5s ease infinite; }
+
+        /* Page load fade */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-text-1 { animation: fadeUp 0.9s ease 0.2s both; }
+        .hero-text-2 { animation: fadeUp 0.9s ease 0.4s both; }
+        .hero-text-3 { animation: fadeUp 0.9s ease 0.6s both; }
+        .hero-text-4 { animation: fadeUp 0.9s ease 0.8s both; }
+        .hero-text-5 { animation: fadeUp 0.9s ease 1.0s both; }
+    </style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ═══ NAVIGATION ═══ -->
+<nav class="main-nav" id="mainNav">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-yellow-400 to-amber-600 flex items-center justify-center shadow-lg pulse-ring">
+                <i class="fas fa-crown text-white text-xs"></i>
+            </div>
+            <div>
+                <span class="font-italiana text-lg tracking-widest shimmer-text">ZEE'S BEAUTHOPIA</span>
+            </div>
+        </a>
+
+        <!-- Desktop nav -->
+        <div class="hidden md:flex items-center gap-8">
+            <a href="#home" class="nav-link-item">Home</a>
+            <a href="about.html" class="nav-link-item">About</a>
+            <a href="services.html" class="nav-link-item">Services</a>
+            <a href="contact.html" class="nav-link-item">Contact</a>
+            <a href="contact.html" class="btn-primary text-white px-5 py-2.5 rounded-full text-xs font-semibold tracking-widest uppercase">Book Now</a>
+        </div>
+
+        <!-- Mobile hamburger -->
+        <button id="menuBtn" class="md:hidden text-gray-300 focus:outline-none">
+            <i class="fas fa-bars text-xl" id="menuIcon"></i>
+        </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="mobile-menu-panel md:hidden">
+        <div class="flex flex-col px-6 py-5 gap-4">
+            <a href="#home" class="mobile-link text-sm tracking-widest uppercase text-gray-300 py-3 border-b border-white/5 flex items-center gap-3"><span class="glow-dot"></span>Home</a>
+            <a href="about.html" class="mobile-link text-sm tracking-widest uppercase text-gray-300 py-3 border-b border-white/5 flex items-center gap-3"><span class="glow-dot"></span>About</a>
+            <a href="services.html" class="mobile-link text-sm tracking-widest uppercase text-gray-300 py-3 border-b border-white/5 flex items-center gap-3"><span class="glow-dot"></span>Services</a>
+            <a href="contact.html" class="mobile-link text-sm tracking-widest uppercase text-gray-300 py-3 flex items-center gap-3"><span class="glow-dot"></span>Contact</a>
+            <a href="contact.html" class="btn-primary text-white text-center py-3 rounded-full text-xs font-semibold tracking-widest uppercase mt-2">✦ Book Appointment</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ═══ HERO SECTION ═══ -->
+<section id="home" class="hero-section">
+    <div class="hero-bg" id="heroBg"></div>
+
+    <!-- Floating orbs -->
+    <div class="orb w-96 h-96 bg-gradient-to-br from-amber-500 to-yellow-300" style="top: 10%; right: 5%; animation-delay: 0s;"></div>
+    <div class="orb w-64 h-64 bg-gradient-to-br from-rose-500 to-pink-300" style="bottom: 20%; left: 5%; animation-delay: 3s;"></div>
+    <div class="orb w-48 h-48 bg-gradient-to-br from-purple-500 to-indigo-300" style="top: 60%; right: 25%; animation-delay: 1.5s;"></div>
+
+    <!-- Vertical decorative text -->
+    <div class="vertical-text absolute left-6 bottom-32">Beauty is Power · Style is Freedom · Confidence is You</div>
+    <div class="vertical-text absolute right-6 top-32" style="transform: rotate(180deg);">Premium Wig & Beauty Studio · Johannesburg</div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 w-full">
+        <div class="max-w-3xl">
+            <p class="hero-text-1 section-eyebrow mb-6">Premium Wig & Beauty Hub · Johannesburg</p>
+            
+            <h1 class="hero-text-2 font-display text-6xl md:text-8xl font-light leading-[1.0] text-white mb-2">
+                Where Every
+            </h1>
+            <h1 class="hero-text-3 font-italiana text-6xl md:text-8xl leading-[1.1] shimmer-text mb-6">
+                Look Becomes<br>Legend.
+            </h1>
+
+            <p class="hero-text-4 text-lg text-gray-300 leading-relaxed max-w-xl mb-10 font-light">
+                From bespoke wig creation to flawless glam — your transformation starts at Zee's Beauthopia. Where artistry meets confidence, daily.
+            </p>
+
+            <div class="hero-text-5 flex flex-wrap gap-4">
+                <a href="#services" class="btn-primary text-white px-8 py-4 rounded-full font-semibold flex items-center gap-3">
+                    <i class="fas fa-magic text-xs"></i>
+                    Explore Services
+                </a>
+                <a href="#contact" class="btn-ghost px-8 py-4 rounded-full flex items-center gap-3">
+                    <i class="fas fa-phone-alt text-xs"></i>
+                    Book a Session
+                </a>
+            </div>
+
+            <!-- Stat row -->
+            <div class="hero-text-5 flex mt-14 border border-white/10 rounded-2xl bg-white/5 backdrop-blur-sm max-w-md overflow-hidden">
+                <div class="stat-block flex-1">
+                    <p class="font-display text-3xl font-light shimmer-text">500+</p>
+                    <p class="text-xs text-gray-400 tracking-widest uppercase mt-1">Happy Clients</p>
+                </div>
+                <div class="stat-block flex-1">
+                    <p class="font-display text-3xl font-light shimmer-text">6+</p>
+                    <p class="text-xs text-gray-400 tracking-widest uppercase mt-1">Services</p>
+                </div>
+                <div class="stat-block flex-1 border-r-0">
+                    <p class="font-display text-3xl font-light shimmer-text">★5</p>
+                    <p class="text-xs text-gray-400 tracking-widest uppercase mt-1">Rated Studio</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-400">
+        <span class="text-xs tracking-widest uppercase">Scroll</span>
+        <div class="w-px h-12 bg-gradient-to-b from-transparent via-gold to-transparent animate-pulse" style="background: linear-gradient(to bottom, transparent, var(--gold), transparent);"></div>
+    </div>
+</section>
+
+<!-- ═══ ABOUT SECTION ═══ -->
+<section id="about" class="about-section">
+    <div class="about-bg"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+        <div class="max-w-xl">
+            <p class="section-eyebrow reveal mb-5">Our Story</p>
+            <h2 class="font-display text-5xl md:text-7xl font-light text-white reveal reveal-delay-1 mb-6 leading-tight">
+                Crafting Beauty,<br>
+                <span class="shimmer-text font-italiana">One Wig at a Time.</span>
+            </h2>
+            <p class="text-gray-300 text-lg leading-relaxed reveal reveal-delay-2 mb-8 font-light">
+                Zee's Beauthopia is your one stop shop for wigs, wig styling, wig making, sew-in and make-up services. Every visit is a transformation journey — we blend artistry with premium techniques to craft magic daily.
+            </p>
+            <p class="text-gray-400 leading-relaxed reveal reveal-delay-3 mb-10">
+                We believe beauty is not just what you wear — it's how you carry yourself. Our studio empowers every client to walk out feeling extraordinary, confident, and completely themselves.
+            </p>
+
+            <!-- Feature list -->
+            <div class="grid grid-cols-2 gap-3 reveal reveal-delay-4 stagger-children">
+                <div class="flex items-center gap-2 text-sm text-gray-300">
+                    <span class="glow-dot flex-shrink-0"></span>Human & Synthetic Wigs
+                </div>
+                <div class="flex items-center gap-2 text-sm text-gray-300">
+                    <span class="glow-dot flex-shrink-0"></span>Custom Wig Making
+                </div>
+                <div class="flex items-center gap-2 text-sm text-gray-300">
+                    <span class="glow-dot flex-shrink-0"></span>Wig Revamp & Restyle
+                </div>
+                <div class="flex items-center gap-2 text-sm text-gray-300">
+                    <span class="glow-dot flex-shrink-0"></span>Pro Make-up Artist
+                </div>
+                <div class="flex items-center gap-2 text-sm text-gray-300">
+                    <span class="glow-dot flex-shrink-0"></span>Flawless Sew-Ins
+                </div>
+                <div class="flex items-center gap-2 text-sm text-gray-300">
+                    <span class="glow-dot flex-shrink-0"></span>Bridal & Event Glam
+                </div>
+            </div>
+
+            <div class="mt-10 reveal">
+                <a href="#contact" class="btn-primary text-white px-7 py-3.5 rounded-full font-semibold inline-flex items-center gap-2">
+                    <i class="fas fa-calendar-alt text-xs"></i>Book Your Transformation
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="gold-divider w-4/5 reveal"></div>
+
+<!-- ═══ SERVICES SECTION ═══ -->
+<section id="services" class="services-section">
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16 reveal">
+            <p class="section-eyebrow justify-center mb-5">What We Do</p>
+            <h2 class="font-display text-5xl md:text-7xl font-light text-white mb-4">
+                Our <span class="shimmer-text font-italiana">Signature</span> Services
+            </h2>
+            <p class="text-gray-400 max-w-md mx-auto">Each service is a masterpiece. Every client leaves transformed, radiant, and unstoppable.</p>
+        </div>
+
+        <!-- Services grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
+
+            <!-- Wig Selling -->
+            <div class="service-card-new h-72 reveal">
+                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=700&q=80&auto=format&fit=crop');"></div>
+                <div class="card-overlay"></div>
+                <div class="card-content">
+                    <div class="card-icon"><i class="fas fa-shopping-bag text-white text-lg"></i></div>
+                    <p class="card-tag">Wig Collection</p>
+                    <h3 class="font-display text-2xl font-light text-white">Wig Selling</h3>
+                    <p class="card-desc">Curated luxury lace front, U-part, synthetic & human hair wigs. Find your perfect crown.</p>
+                    <div class="card-cta">Shop Collection <span class="cta-arrow"></span></div>
+                </div>
+            </div>
+
+            <!-- Wig Styling -->
+            <div class="service-card-new h-72 reveal reveal-delay-1">
+                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1562322140-8baeececf3df?w=700&q=80&auto=format&fit=crop');"></div>
+                <div class="card-overlay"></div>
+                <div class="card-content">
+                    <div class="card-icon"><i class="fas fa-cut text-white text-lg"></i></div>
+                    <p class="card-tag">Style & Cut</p>
+                    <h3 class="font-display text-2xl font-light text-white">Wig Styling</h3>
+                    <p class="card-desc">Custom cuts, bleaching knots, baby hair styling & personalised transformations.</p>
+                    <div class="card-cta">Book Styling <span class="cta-arrow"></span></div>
+                </div>
+            </div>
+
+            <!-- Wig Making (large card) -->
+            <div class="service-card-new h-72 md:row-span-1 reveal reveal-delay-2">
+                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=700&q=80&auto=format&fit=crop');"></div>
+                <div class="card-overlay"></div>
+                <div class="card-content">
+                    <div class="card-icon"><i class="fas fa-hand-sparkles text-white text-lg"></i></div>
+                    <p class="card-tag">Bespoke Creation</p>
+                    <h3 class="font-display text-2xl font-light text-white">Wig Making</h3>
+                    <p class="card-desc">Custom wigs crafted from scratch — tailored to your head shape, density, and dream aesthetic.</p>
+                    <div class="card-cta">Design Yours <span class="cta-arrow"></span></div>
+                </div>
+            </div>
+
+            <!-- Wig Revamp -->
+            <div class="service-card-new h-72 reveal reveal-delay-3">
+                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1500840216050-6ffa99d75160?w=700&q=80&auto=format&fit=crop');"></div>
+                <div class="card-overlay"></div>
+                <div class="card-content">
+                    <div class="card-icon"><i class="fas fa-sync-alt text-white text-lg"></i></div>
+                    <p class="card-tag">Restore & Revive</p>
+                    <h3 class="font-display text-2xl font-light text-white">Wig Revamp</h3>
+                    <p class="card-desc">Breathe new life into old wigs — detangling, deep conditioning, re-bleaching & replanting.</p>
+                    <div class="card-cta">Revitalize Now <span class="cta-arrow"></span></div>
+                </div>
+            </div>
+
+            <!-- Sew In -->
+            <div class="service-card-new h-72 reveal reveal-delay-4">
+                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1493256338651-d82f7acb2b38?w=700&q=80&auto=format&fit=crop');"></div>
+                <div class="card-overlay"></div>
+                <div class="card-content">
+                    <div class="card-icon"><i class="fas fa-layer-group text-white text-lg"></i></div>
+                    <p class="card-tag">Weave & Protect</p>
+                    <h3 class="font-display text-2xl font-light text-white">Sew In</h3>
+                    <p class="card-desc">Flawless sew-in weaves, net installations & protective styles with expert tension and blending.</p>
+                    <div class="card-cta">Get Installed <span class="cta-arrow"></span></div>
+                </div>
+            </div>
+
+            <!-- Make-up -->
+            <div class="service-card-new h-72 reveal reveal-delay-5">
+                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=700&q=80&auto=format&fit=crop');"></div>
+                <div class="card-overlay"></div>
+                <div class="card-content">
+                    <div class="card-icon"><i class="fas fa-brush text-white text-lg"></i></div>
+                    <p class="card-tag">Glam & Glow</p>
+                    <h3 class="font-display text-2xl font-light text-white">Make-up</h3>
+                    <p class="card-desc">Professional make-up for events, photoshoots, bridal & everyday glam. Flawless, skin-loving finish.</p>
+                    <div class="card-cta">Book Glam <span class="cta-arrow"></span></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ═══ MISSION / VISION BENTO ═══ -->
+<section class="py-24 bg-gradient-to-b from-transparent via-plum/30 to-transparent max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-6">
+        <!-- Mission -->
+        <div class="bento-card reveal">
+            <div class="bento-bg" style="background-image: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=700&q=80&auto=format&fit=crop');"></div>
+            <div class="bento-content">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-yellow-300 flex items-center justify-center mb-5">
+                    <i class="fas fa-bullseye text-white"></i>
+                </div>
+                <p class="section-eyebrow text-xs mb-3">Our Mission</p>
+                <h3 class="font-display text-3xl font-light text-white mb-4">Transforming Looks,<br><em>Empowering Confidence.</em></h3>
+                <p class="text-gray-400 leading-relaxed text-sm">Your wig and beauty haven — where every detail matters, every style tells a story, and every client leaves feeling magnificent.</p>
+                <div class="mt-5 text-xs text-amber-400 tracking-widest uppercase">✦ Every detail matters</div>
+            </div>
+        </div>
+        <!-- Vision -->
+        <div class="bento-card reveal reveal-delay-2">
+            <div class="bento-bg" style="background-image: url('https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?w=700&q=80&auto=format&fit=crop');"></div>
+            <div class="bento-content">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-400 flex items-center justify-center mb-5">
+                    <i class="fas fa-eye text-white"></i>
+                </div>
+                <p class="section-eyebrow text-xs mb-3">Our Vision</p>
+                <h3 class="font-display text-3xl font-light text-white mb-4">Where Every Face<br><em>Tells a Story.</em></h3>
+                <p class="text-gray-400 leading-relaxed text-sm">Empowering self-expression — a world where every wig sparks joy, every brushstroke ignites confidence, and beauty has no boundaries.</p>
+                <div class="mt-5 text-xs text-rose-400 tracking-widest uppercase">❤ Where stories become style</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ VALUES SECTION ═══ -->
+<section id="values" class="values-section">
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16 reveal">
+            <p class="section-eyebrow justify-center mb-5">The Beauthopia Philosophy</p>
+            <h2 class="font-display text-5xl md:text-7xl font-light text-white mb-4">
+                Core <span class="shimmer-text font-italiana">Values</span>
+            </h2>
+            <p class="text-gray-400 max-w-md mx-auto">The heartbeat of everything we do — where beauty meets purpose, and purpose meets art.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 stagger-children">
+            <div class="value-card reveal">
+                <span class="value-number">01</span>
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-yellow-300 flex items-center justify-center mb-5 relative z-10">
+                    <i class="fas fa-smile text-white text-lg"></i>
+                </div>
+                <h3 class="font-display text-xl font-light text-white mb-2 relative z-10">Client Confidence</h3>
+                <p class="text-gray-400 text-sm leading-relaxed relative z-10">Boosting self-esteem with personalized beauty solutions that make you walk taller.</p>
+            </div>
+            <div class="value-card reveal reveal-delay-1">
+                <span class="value-number">02</span>
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-400 flex items-center justify-center mb-5 relative z-10">
+                    <i class="fas fa-palette text-white text-lg"></i>
+                </div>
+                <h3 class="font-display text-xl font-light text-white mb-2 relative z-10">Creativity Unleashed</h3>
+                <p class="text-gray-400 text-sm leading-relaxed relative z-10">Empowering individuals through unique beauty expressions — no two looks ever the same.</p>
+            </div>
+            <div class="value-card reveal reveal-delay-2">
+                <span class="value-number">03</span>
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-400 flex items-center justify-center mb-5 relative z-10">
+                    <i class="fas fa-chart-line text-white text-lg"></i>
+                </div>
+                <h3 class="font-display text-xl font-light text-white mb-2 relative z-10">Innovation & Trend</h3>
+                <p class="text-gray-400 text-sm leading-relaxed relative z-10">Staying ahead of the beauty game with the latest techniques, looks, and industry trends.</p>
+            </div>
+            <div class="value-card reveal reveal-delay-3">
+                <span class="value-number">04</span>
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-400 flex items-center justify-center mb-5 relative z-10">
+                    <i class="fas fa-handshake text-white text-lg"></i>
+                </div>
+                <h3 class="font-display text-xl font-light text-white mb-2 relative z-10">Client Satisfaction</h3>
+                <p class="text-gray-400 text-sm leading-relaxed relative z-10">Prioritising satisfaction and building lasting relationships — one transformation at a time.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ CONTACT SECTION ═══ -->
+<section id="contact" class="contact-section">
+    <div class="contact-bg"></div>
+    <div class="max-w-4xl mx-auto px-6 text-center">
+        <p class="section-eyebrow justify-center mb-5 reveal">Get In Touch</p>
+        <h2 class="font-display text-5xl md:text-7xl font-light text-white mb-6 reveal reveal-delay-1">
+            Let's Create<br><span class="shimmer-text font-italiana">Magic Together.</span>
+        </h2>
+        <p class="text-gray-300 text-lg mb-14 max-w-lg mx-auto reveal reveal-delay-2 font-light">Ready to transform your look? Reach out and let's begin your beauty journey today.</p>
+
+        <div class="flex flex-col md:flex-row gap-6 justify-center mb-14 reveal reveal-delay-3">
+            <!-- Phone -->
+            <a href="tel:0719560165" class="contact-card flex items-center gap-5 text-left group flex-1 max-w-xs mx-auto md:mx-0">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-yellow-300 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-phone-alt text-white text-lg"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-500 tracking-widest uppercase mb-1">Call / WhatsApp</p>
+                    <p class="text-xl font-bold text-white group-hover:text-amber-400 transition-colors">071 956 0165</p>
+                </div>
+            </a>
+
+            <!-- Email -->
+            <a href="mailto:zeniavanderwesthuizen@gmail.com" class="contact-card flex items-center gap-5 text-left group flex-1 max-w-xs mx-auto md:mx-0">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-400 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-envelope text-white text-lg"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-500 tracking-widest uppercase mb-1">Email Us</p>
+                    <p class="text-sm font-semibold text-white group-hover:text-rose-400 transition-colors break-all">zeniavanderwesthuizen@gmail.com</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- Social -->
+        <div class="flex justify-center gap-4 mb-8 reveal reveal-delay-4">
+            <div class="social-icon"><i class="fab fa-instagram"></i></div>
+            <div class="social-icon"><i class="fab fa-facebook"></i></div>
+            <div class="social-icon"><i class="fab fa-tiktok"></i></div>
+            <div class="social-icon"><i class="fab fa-whatsapp"></i></div>
+        </div>
+
+        <p class="text-gray-500 text-sm tracking-widest reveal reveal-delay-5">
+            <i class="fas fa-map-marker-alt text-amber-500 mr-2"></i>
+            Johannesburg · Mobile Studio & In-Person Bookings Available
+        </p>
+    </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="border-t border-white/5 py-10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-yellow-400 to-amber-600 flex items-center justify-center">
+                <i class="fas fa-crown text-white text-xs"></i>
+            </div>
+            <span class="font-italiana text-base tracking-widest shimmer-text">ZEE'S BEAUTHOPIA</span>
+        </div>
+        <p class="text-xs text-gray-600 tracking-wider">Transforming looks, empowering confidence — your wig and beauty haven.</p>
+        <p class="text-xs text-gray-700">© 2025 Zee's Beauthopia. All styles crafted with passion.</p>
+    </div>
+</footer>
+
+<script>
+    // ─── Custom Cursor ───
+    const cursor = document.getElementById('cursor');
+    const cursorRing = document.getElementById('cursorRing');
+    let mouseX = 0, mouseY = 0;
+    let ringX = 0, ringY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        cursor.style.left = mouseX - 6 + 'px';
+        cursor.style.top = mouseY - 6 + 'px';
+    });
+
+    // Smooth ring follow
+    function animateRing() {
+        ringX += (mouseX - ringX) * 0.12;
+        ringY += (mouseY - ringY) * 0.12;
+        cursorRing.style.left = ringX - 18 + 'px';
+        cursorRing.style.top = ringY - 18 + 'px';
+        requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    // Scale on hover interactive elements
+    document.querySelectorAll('a, button, .service-card-new, .contact-card, .value-card').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            cursor.style.transform = 'scale(2.5)';
+            cursorRing.style.transform = 'scale(1.5)';
+            cursorRing.style.opacity = '0.3';
+        });
+        el.addEventListener('mouseleave', () => {
+            cursor.style.transform = 'scale(1)';
+            cursorRing.style.transform = 'scale(1)';
+            cursorRing.style.opacity = '0.6';
+        });
+    });
+
+    // ─── Navbar scroll effect ───
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ─── Mobile menu ───
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+
+    menuBtn.addEventListener('click', () => {
+        const open = mobileMenu.classList.toggle('open');
+        menuIcon.className = open ? 'fas fa-times text-xl' : 'fas fa-bars text-xl';
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            menuIcon.className = 'fas fa-bars text-xl';
+        });
+    });
+
+    // ─── Scroll reveal ───
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ─── Parallax hero bg ───
+    window.addEventListener('scroll', () => {
+        const heroBg = document.getElementById('heroBg');
+        if (heroBg) {
+            const scrolled = window.pageYOffset;
+            heroBg.style.transform = `scale(1.05) translateY(${scrolled * 0.25}px)`;
+        }
+    });
+
+    // ─── Click outside mobile menu close ───
+    document.addEventListener('click', (e) => {
+        if (!menuBtn.contains(e.target) && !mobileMenu.contains(e.target) && mobileMenu.classList.contains('open')) {
+            mobileMenu.classList.remove('open');
+            menuIcon.className = 'fas fa-bars text-xl';
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Services | Zee's Beauthopia — Wig & Beauty Atelier</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Italiana&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c9a84c;
+            --gold-light: #e8cc87;
+            --rose: #d4607a;
+            --deep: #0a0612;
+            --plum: #1a0a2e;
+            --glass: rgba(255,255,255,0.07);
+            --glass-border: rgba(255,255,255,0.15);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--deep);
+            color: #f0e8ff;
+            overflow-x: hidden;
+            cursor: none;
+        }
+        /* Custom cursor matching homepage */
+        .cursor {
+            width: 12px; height: 12px;
+            background: var(--gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+            transition: transform 0.15s ease;
+            mix-blend-mode: difference;
+        }
+        .cursor-ring {
+            width: 36px; height: 36px;
+            border: 1.5px solid var(--gold-light);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99998;
+            transition: all 0.08s linear;
+            opacity: 0.6;
+        }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--plum); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 20px; }
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9997;
+            opacity: 0.4;
+        }
+        .glass { background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(20px); }
+        .glass-dark { background: rgba(10,6,18,0.55); border: 1px solid rgba(201,168,76,0.2); backdrop-filter: blur(24px); }
+        .font-display { font-family: 'Cormorant Garamond', serif; }
+        .font-italiana { font-family: 'Italiana', serif; }
+
+        /* Navigation same as homepage */
+        nav.main-nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(10,6,18,0.7);
+            border-bottom: 1px solid rgba(201,168,76,0.15);
+            backdrop-filter: blur(30px);
+            transition: all 0.4s ease;
+        }
+        nav.main-nav.scrolled {
+            background: rgba(10,6,18,0.92);
+            border-bottom-color: rgba(201,168,76,0.3);
+        }
+        .nav-link-item {
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            font-weight: 500;
+            color: rgba(240,232,255,0.7);
+            transition: color 0.3s ease;
+            position: relative;
+            padding-bottom: 2px;
+        }
+        .nav-link-item::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; left: 0;
+            width: 0; height: 1px;
+            background: linear-gradient(90deg, var(--gold), var(--rose));
+            transition: width 0.3s ease;
+        }
+        .nav-link-item:hover { color: var(--gold-light); }
+        .nav-link-item:hover::after { width: 100%; }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold) 0%, #a8782e 50%, var(--rose) 100%);
+            background-size: 200% auto;
+            transition: background-position 0.4s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        .btn-primary:hover {
+            background-position: right center;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+        }
+        .btn-ghost {
+            border: 1px solid rgba(201,168,76,0.4);
+            color: var(--gold-light);
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-ghost::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(212,96,122,0.1));
+            transform: translateX(-100%);
+            transition: transform 0.35s ease;
+        }
+        .btn-ghost:hover::before { transform: translateX(0); }
+        .btn-ghost:hover { border-color: var(--gold); box-shadow: 0 0 20px rgba(201,168,76,0.2); }
+
+        /* Hero Section with Background Image */
+        .hero-services {
+            position: relative;
+            min-height: 65vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+        .hero-bg-image {
+            position: absolute; inset: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transform: scale(1.05);
+            transition: transform 8s ease;
+        }
+        .hero-services:hover .hero-bg-image { transform: scale(1.0); }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(10,6,18,0.88) 0%, rgba(26,10,46,0.8) 40%, rgba(10,6,18,0.88) 100%);
+        }
+        .section-eyebrow {
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .section-eyebrow::before {
+            content: '';
+            display: block;
+            width: 30px; height: 1px;
+            background: linear-gradient(90deg, var(--gold), var(--rose));
+        }
+        .shimmer-text {
+            background: linear-gradient(90deg, var(--gold) 0%, #fff5d4 30%, var(--gold-light) 50%, #fff5d4 70%, var(--gold) 100%);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s linear infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 300% center; }
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* Service Cards - enhanced to match homepage style */
+        .service-card-luxury {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+        .service-card-luxury:hover {
+            transform: translateY(-12px);
+            border-color: rgba(201,168,76,0.3);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,168,76,0.2);
+        }
+        .service-card-luxury .card-header {
+            background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(212,96,122,0.1));
+            padding: 1.5rem;
+            position: relative;
+            border-bottom: 1px solid rgba(201,168,76,0.2);
+        }
+        .service-card-luxury .price-badge {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            background: linear-gradient(135deg, var(--gold), var(--rose));
+            padding: 0.25rem 0.75rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: white;
+        }
+        .service-card-luxury .card-icon {
+            width: 56px; height: 56px;
+            background: linear-gradient(135deg, var(--gold), var(--rose));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        .service-card-luxury h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            font-weight: 400;
+            color: white;
+        }
+        .service-card-luxury .feature-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 1rem;
+        }
+        .service-card-luxury .feature-list li {
+            font-size: 0.8rem;
+            color: rgba(240,232,255,0.7);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .service-card-luxury .feature-list li i {
+            color: var(--gold);
+            font-size: 0.7rem;
+        }
+        .btn-service {
+            background: transparent;
+            border: 1px solid rgba(201,168,76,0.4);
+            color: var(--gold-light);
+            padding: 0.7rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 1.25rem;
+            cursor: pointer;
+        }
+        .btn-service:hover {
+            background: linear-gradient(135deg, var(--gold), var(--rose));
+            border-color: transparent;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(201,168,76,0.3);
+        }
+        .package-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .package-card:hover {
+            border-color: rgba(201,168,76,0.4);
+            transform: translateY(-6px);
+            background: rgba(255,255,255,0.07);
+        }
+        .info-card {
+            background: rgba(255,255,255,0.04);
+            border-left: 3px solid var(--gold);
+            border-radius: 20px;
+            padding: 1.5rem;
+        }
+        .mobile-menu-panel {
+            background: rgba(10,6,18,0.96);
+            backdrop-filter: blur(30px);
+            border-bottom: 1px solid rgba(201,168,76,0.15);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .mobile-menu-panel.open { max-height: 500px; }
+        .glow-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 8px var(--gold), 0 0 20px rgba(201,168,76,0.5);
+            display: inline-block;
+        }
+        .contact-cta {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(201,168,76,0.2);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+        }
+        .contact-cta:hover {
+            border-color: rgba(201,168,76,0.5);
+            transform: translateY(-4px);
+        }
+        .pulse-ring { animation: pulseRing 2.5s ease infinite; }
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(201,168,76,0.4); }
+            70% { box-shadow: 0 0 0 12px rgba(201,168,76,0); }
+            100% { box-shadow: 0 0 0 0 rgba(201,168,76,0); }
+        }
+        @media (max-width: 768px) {
+            .hero-services { min-height: 55vh; margin-top: 65px; }
+        }
+    </style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Navigation (identical to homepage) -->
+<nav class="main-nav" id="mainNav">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-3 group">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-yellow-400 to-amber-600 flex items-center justify-center shadow-lg pulse-ring">
+                <i class="fas fa-crown text-white text-xs"></i>
+            </div>
+            <div><span class="font-italiana text-lg tracking-widest shimmer-text">ZEE'S BEAUTHOPIA</span></div>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+            <a href="index.html" class="nav-link-item">Home</a>
+            <a href="about.html" class="nav-link-item">About</a>
+            <a href="services.html" class="nav-link-item text-gold-light">Services</a>
+            <a href="contact.html" class="nav-link-item">Contact</a>
+            <a href="contact.html" class="btn-primary text-white px-5 py-2.5 rounded-full text-xs font-semibold tracking-widest uppercase">Book Now</a>
+        </div>
+        <button id="menuBtn" class="md:hidden text-gray-300 focus:outline-none"><i class="fas fa-bars text-xl" id="menuIcon"></i></button>
+    </div>
+    <div id="mobileMenu" class="mobile-menu-panel md:hidden">
+        <div class="flex flex-col px-6 py-5 gap-4">
+            <a href="index.html" class="mobile-link text-sm tracking-widest uppercase text-gray-300 py-3 border-b border-white/5 flex items-center gap-3"><span class="glow-dot"></span>Home</a>
+            <a href="about.html" class="mobile-link text-sm tracking-widest uppercase text-gray-300 py-3 border-b border-white/5 flex items-center gap-3"><span class="glow-dot"></span>About</a>
+            <a href="services.html" class="mobile-link text-sm tracking-widest uppercase text-gold-light py-3 border-b border-white/5 flex items-center gap-3"><span class="glow-dot"></span>Services</a>
+            <a href="contact.html" class="mobile-link text-sm tracking-widest uppercase text-gray-300 py-3 flex items-center gap-3"><span class="glow-dot"></span>Contact</a>
+            <a href="contact.html" class="btn-primary text-white text-center py-3 rounded-full text-xs font-semibold tracking-widest uppercase mt-2">✦ Book Appointment</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section with Beauty Background -->
+<section class="hero-services">
+    <div class="hero-bg-image" style="background-image: url('./assets/wig3.png');"></div>
+    <div class="hero-overlay"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 w-full py-16 md:py-24">
+        <div class="max-w-3xl text-center mx-auto">
+            <p class="section-eyebrow justify-center reveal mb-5">Premium Beauty Services</p>
+            <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-light text-white leading-[1.1] reveal reveal-delay-1">
+                Our <span class="shimmer-text">Signature</span> Services
+            </h1>
+            <p class="text-gray-300 text-lg md:text-xl leading-relaxed mt-6 max-w-2xl mx-auto reveal reveal-delay-2">
+                From custom wigs to flawless makeup — we offer a full spectrum of beauty transformations tailored just for you.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 mt-8 reveal reveal-delay-3">
+                <div class="glass px-4 py-2 rounded-full text-sm"><i class="fas fa-clock text-gold"></i> Flexible scheduling</div>
+                <div class="glass px-4 py-2 rounded-full text-sm"><i class="fas fa-home text-gold"></i> In-studio & mobile</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Services Grid -->
+<section class="py-20 max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 stagger-children">
+        <!-- Wig Selling -->
+        <div class="service-card-luxury reveal">
+            <div class="card-header">
+                <div class="card-icon"><i class="fas fa-shopping-bag text-white text-2xl"></i></div>
+                <span class="price-badge">From R350</span>
+                <h3>Wig Selling</h3>
+            </div>
+            <div class="p-6">
+                <p class="text-gray-400 text-sm leading-relaxed">Curated collection of premium wigs — lace front, full lace, U-part, synthetic & 100% human hair.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Lace front & glueless options</li>
+                    <li><i class="fas fa-check-circle"></i> Pre-plucked & bleached knots</li>
+                    <li><i class="fas fa-check-circle"></i> Custom sizing & color matching</li>
+                </ul>
+                <button class="btn-service">Browse Collection →</button>
+            </div>
+        </div>
+
+        <!-- Wig Styling -->
+        <div class="service-card-luxury reveal reveal-delay-1">
+            <div class="card-header">
+                <div class="card-icon"><i class="fas fa-cut text-white text-2xl"></i></div>
+                <span class="price-badge">From R250</span>
+                <h3>Wig Styling</h3>
+            </div>
+            <div class="p-6">
+                <p class="text-gray-400 text-sm leading-relaxed">Transform your wig into a masterpiece — custom cuts, baby hair styling, bleaching knots, and personalized shaping.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Custom layering & texturizing</li>
+                    <li><i class="fas fa-check-circle"></i> Bleached knots & plucking</li>
+                    <li><i class="fas fa-check-circle"></i> Heat styling & curl definition</li>
+                </ul>
+                <button class="btn-service">Book Styling →</button>
+            </div>
+        </div>
+
+        <!-- Wig Making -->
+        <div class="service-card-luxury reveal reveal-delay-2">
+            <div class="card-header">
+                <div class="card-icon"><i class="fas fa-hand-sparkles text-white text-2xl"></i></div>
+                <span class="price-badge">From R1200</span>
+                <h3>Wig Making</h3>
+            </div>
+            <div class="p-6">
+                <p class="text-gray-400 text-sm leading-relaxed">Custom wigs crafted from scratch — tailored to your head shape, desired density, length, and style.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Custom measurements & fit</li>
+                    <li><i class="fas fa-check-circle"></i> Choice of lace, hair type & color</li>
+                    <li><i class="fas fa-check-circle"></i> Complete from ventilation to finishing</li>
+                </ul>
+                <button class="btn-service">Design Your Wig →</button>
+            </div>
+        </div>
+
+        <!-- Wig Revamp -->
+        <div class="service-card-luxury reveal">
+            <div class="card-header">
+                <div class="card-icon"><i class="fas fa-sync-alt text-white text-2xl"></i></div>
+                <span class="price-badge">From R400</span>
+                <h3>Wig Revamp</h3>
+            </div>
+            <div class="p-6">
+                <p class="text-gray-400 text-sm leading-relaxed">Breathe new life into tired wigs — deep conditioning, detangling, re-bleaching knots, and complete restoration.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Deep cleanse & detox treatment</li>
+                    <li><i class="fas fa-check-circle"></i> Lace repair & re-bleaching</li>
+                    <li><i class="fas fa-check-circle"></i> Restyling & color refresh</li>
+                </ul>
+                <button class="btn-service">Revive My Wig →</button>
+            </div>
+        </div>
+
+        <!-- Sew In -->
+        <div class="service-card-luxury reveal reveal-delay-1">
+            <div class="card-header">
+                <div class="card-icon"><i class="fas fa-layer-group text-white text-2xl"></i></div>
+                <span class="price-badge">From R550</span>
+                <h3>Sew In</h3>
+            </div>
+            <div class="p-6">
+                <p class="text-gray-400 text-sm leading-relaxed">Flawless weave installations — net sew-in, full sew-in, and protective styles with expert blending.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Net installation & traditional sew-in</li>
+                    <li><i class="fas fa-check-circle"></i> Leave-out & closure options</li>
+                    <li><i class="fas fa-check-circle"></i> Long-lasting, comfortable fit</li>
+                </ul>
+                <button class="btn-service">Book Sew In →</button>
+            </div>
+        </div>
+
+        <!-- Make-up -->
+        <div class="service-card-luxury reveal reveal-delay-2">
+            <div class="card-header">
+                <div class="card-icon"><i class="fas fa-brush text-white text-2xl"></i></div>
+                <span class="price-badge">From R350</span>
+                <h3>Make-up</h3>
+            </div>
+            <div class="p-6">
+                <p class="text-gray-400 text-sm leading-relaxed">Professional makeup artistry for all occasions — bridal, events, photoshoots, or everyday glam.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i> Airbrush & traditional application</li>
+                    <li><i class="fas fa-check-circle"></i> Bridal packages & trials available</li>
+                    <li><i class="fas fa-check-circle"></i> Skin prep & lash application</li>
+                </ul>
+                <button class="btn-service">Book Glam →</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Beauty Packages Section -->
+<section class="py-16 max-w-7xl mx-auto px-6">
+    <div class="text-center mb-12 reveal">
+        <p class="section-eyebrow justify-center mb-5">Bundle & Save</p>
+        <h2 class="font-display text-4xl md:text-5xl font-light text-white mb-4">Beauty <span class="shimmer-text">Packages</span></h2>
+        <p class="text-gray-400 max-w-lg mx-auto">Bundle your favorites for the ultimate transformation experience</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="package-card reveal">
+            <i class="fas fa-crown text-3xl text-gold mb-3"></i>
+            <h3 class="font-display text-xl text-white">The Signature Experience</h3>
+            <p class="text-gray-400 text-sm mt-2">Wig styling + Make-up + Sew in consultation</p>
+            <span class="inline-block mt-3 text-gold font-bold">Save 15%</span>
+            <button class="btn-service mt-4">Inquire Now</button>
+        </div>
+        <div class="package-card reveal reveal-delay-1">
+            <i class="fas fa-sync-alt text-3xl text-gold mb-3"></i>
+            <h3 class="font-display text-xl text-white">Wig Refresh Bundle</h3>
+            <p class="text-gray-400 text-sm mt-2">Revamp + Restyling + Deep conditioning</p>
+            <span class="inline-block mt-3 text-gold font-bold">R650 package</span>
+            <button class="btn-service mt-4">Book Bundle</button>
+        </div>
+        <div class="package-card reveal reveal-delay-2">
+            <i class="fas fa-ring text-3xl text-gold mb-3"></i>
+            <h3 class="font-display text-xl text-white">Bridal Package</h3>
+            <p class="text-gray-400 text-sm mt-2">Custom wig + Trial makeup + Day-of glam</p>
+            <span class="inline-block mt-3 text-gold font-bold">Custom quote</span>
+            <button class="btn-service mt-4">Request Quote</button>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us & Service Info -->
+<section class="py-16 max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-8">
+        <div class="info-card reveal">
+            <i class="fas fa-star-of-life text-2xl text-gold mb-3"></i>
+            <h3 class="font-display text-2xl text-white mb-3">Why Choose Zee's?</h3>
+            <ul class="space-y-3 text-gray-400">
+                <li class="flex gap-2"><i class="fas fa-check text-gold mt-1"></i> Personalized consultations for every service</li>
+                <li class="flex gap-2"><i class="fas fa-check text-gold mt-1"></i> Premium quality wigs & professional-grade makeup</li>
+                <li class="flex gap-2"><i class="fas fa-check text-gold mt-1"></i> Clean, hygienic studio with certified stylists</li>
+                <li class="flex gap-2"><i class="fas fa-check text-gold mt-1"></i> Flexible booking & aftercare support</li>
+            </ul>
+        </div>
+        <div class="info-card reveal reveal-delay-1">
+            <i class="fas fa-clock text-2xl text-gold mb-3"></i>
+            <h3 class="font-display text-2xl text-white mb-3">Service Information</h3>
+            <ul class="space-y-3 text-gray-400">
+                <li class="flex gap-2"><i class="fas fa-hourglass-half text-gold mt-1"></i> Sessions: 1-3 hours depending on service</li>
+                <li class="flex gap-2"><i class="fas fa-credit-card text-gold mt-1"></i> Deposits required for wig making & bridal</li>
+                <li class="flex gap-2"><i class="fas fa-map-marker-alt text-gold mt-1"></i> In-studio & mobile services available</li>
+                <li class="flex gap-2"><i class="fas fa-calendar-alt text-gold mt-1"></i> Book at least 48 hours in advance</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Contact CTA Section -->
+<section class="py-16 max-w-4xl mx-auto px-6">
+    <div class="contact-cta text-center reveal">
+        <i class="fas fa-calendar-check text-4xl text-gold mb-4"></i>
+        <h2 class="font-display text-3xl md:text-4xl font-light text-white mb-3">Ready to Transform Your Look?</h2>
+        <p class="text-gray-400 mb-6">Book your appointment today — walk in feeling beautiful, leave feeling unstoppable.</p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <a href="tel:0719560165" class="btn-primary text-white px-6 py-3 rounded-full inline-flex items-center gap-2"><i class="fas fa-phone-alt"></i> Call 071 956 0165</a>
+            <a href="mailto:zeniavanderwesthuizen@gmail.com" class="btn-ghost px-6 py-3 rounded-full inline-flex items-center gap-2"><i class="fas fa-envelope"></i> Email Us</a>
+        </div>
+        <p class="text-xs text-gray-500 mt-5"><i class="fas fa-clock text-gold"></i> Mon-Sat: 9am - 6pm | Sundays by appointment only</p>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="border-t border-white/5 py-10 mt-8">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gradient-to-br from-yellow-400 to-amber-600 flex items-center justify-center"><i class="fas fa-crown text-white text-xs"></i></div><span class="font-italiana text-base tracking-widest shimmer-text">ZEE'S BEAUTHOPIA</span></div>
+        <p class="text-xs text-gray-600 tracking-wider">Your one stop shop for wigs, wig styling, wig making, sew in and make-up services.</p>
+        <p class="text-xs text-gray-700">© 2025 Zee's Beauthopia — Transforming looks, empowering confidence</p>
+    </div>
+</footer>
+
+<script>
+    const cursor = document.getElementById('cursor');
+    const cursorRing = document.getElementById('cursorRing');
+    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+    document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; cursor.style.left = mouseX - 6 + 'px'; cursor.style.top = mouseY - 6 + 'px'; });
+    function animateRing() { ringX += (mouseX - ringX) * 0.12; ringY += (mouseY - ringY) * 0.12; cursorRing.style.left = ringX - 18 + 'px'; cursorRing.style.top = ringY - 18 + 'px'; requestAnimationFrame(animateRing); }
+    animateRing();
+    document.querySelectorAll('a, button, .service-card-luxury, .package-card, .contact-cta, .info-card').forEach(el => { el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(2.5)'; cursorRing.style.transform = 'scale(1.5)'; cursorRing.style.opacity = '0.3'; }); el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; cursorRing.style.transform = 'scale(1)'; cursorRing.style.opacity = '0.6'; }); });
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+    const menuBtn = document.getElementById('menuBtn'), mobileMenu = document.getElementById('mobileMenu'), menuIcon = document.getElementById('menuIcon');
+    menuBtn.addEventListener('click', () => { const open = mobileMenu.classList.toggle('open'); menuIcon.className = open ? 'fas fa-times text-xl' : 'fas fa-bars text-xl'; });
+    document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', () => { mobileMenu.classList.remove('open'); menuIcon.className = 'fas fa-bars text-xl'; }));
+    const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.addEventListener('click', (e) => { if (!menuBtn.contains(e.target) && !mobileMenu.contains(e.target) && mobileMenu.classList.contains('open')) { mobileMenu.classList.remove('open'); menuIcon.className = 'fas fa-bars text-xl'; } });
+</script>
+</body>
+</html>

@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Contact | Zee's Beauthopia — Wig & Beauty Atelier</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Italiana&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c9a84c;
+            --gold-light: #e8cc87;
+            --rose: #d4607a;
+            --deep: #0a0612;
+            --plum: #1a0a2e;
+            --glass: rgba(255,255,255,0.07);
+            --glass-border: rgba(255,255,255,0.15);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--deep);
+            color: #f0e8ff;
+            overflow-x: hidden;
+            cursor: none;
+        }
+        /* Custom cursor matching homepage */
+        .cursor {
+            width: 12px; height: 12px;
+            background: var(--gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+            transition: transform 0.15s ease;
+            mix-blend-mode: difference;
+        }
+        .cursor-ring {
+            width: 36px; height: 36px;
+            border: 1.5px solid var(--gold-light);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99998;
+            transition: all 0.08s linear;
+            opacity: 0.6;
+        }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--plum); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 20px; }
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9997;
+            opacity: 0.4;
+        }
+        .glass { background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(20px); }
+        .glass-dark { background: rgba(10,6,18,0.55); border: 1px solid rgba(201,168,76,0.2); backdrop-filter: blur(24px); }
+        .font-display { font-family: 'Cormorant Garamond', serif; }
+        .font-italiana { font-family: 'Italiana', serif; }
+
+        /* Navigation same as homepage */
+        nav.main-nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(10,6,18,0.7);
+            border-bottom: 1px solid rgba(201,168,76,0.15);
+            backdrop-filter: blur(30px);
+            transition: all 0.4s ease;
+        }
+        nav.main-nav.scrolled {
+            background: rgba(10,6,18,0.92);
+            border-bottom-color: rgba(201,168,76,0.3);
+        }
+        .nav-link-item {
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            font-weight: 500;
+            color: rgba(240,232,255,0.7);
+            transition: color 0.3s ease;
+            position: relative;
+            padding-bottom: 2px;
+        }
+        .nav-link-item::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; left: 0;
+            width: 0; height: 1px;
+            background: linear-gradient(90deg, var(--gold), var(--rose));
+            transition: width 0.3s ease;
+        }
+        .nav-link-item:hover { color: var(--gold-light); }
+        .nav-link-item:hover::after { width: 100%; }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold) 0%, #a8782e 50%, var(--rose) 100%);
+            background-size: 200% auto;
+            transition: background-position 0.4s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        .btn-primary:hover {
+            background-position: right center;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+        }
+        .btn-ghost {
+            border: 1px solid rgba(201,168,76,0.4);
+            color: var(--gold-light);
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-ghost::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(212,96,122,0.1));
+            transform: translateX(-100%);
+            transition: transform 0.35s ease;
+        }
+        .btn-ghost:hover::before { transform: translateX(0); }
+        .btn-ghost:hover { border-color: var(--gold); box-shadow: 0 0 20px rgba(201,168,76,0.2); }
+
+        /* Hero Section with Background Image */
+        .hero-contact {
+            position: relative;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+        .hero-bg-image {
+            position: absolute; inset: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transform: scale(1.05);
+            transition: transform 8s ease;
+        }
+        .hero-contact:hover .hero-bg-image { transform: scale(1.0); }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(10,6,18,0.88) 0%, rgba(26,10,46,0.8) 40%, rgba(10,6,18,0.88) 100%);
+        }
+        .section-eyebrow {
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .section-eyebrow::before {
+            content: '';
+            display: block;
+            width: 30px; height: 1px;
+            background: linear-gradient(90deg, var(--gold), var(--rose));
+        }
+        .shimmer-text {
+            background: linear-gradient(90deg, var(--gold) 0%, #fff5d4 30%, var(--gold-light) 50%, #fff5d4 70%, var(--gold) 100%);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s linear infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 300% center; }
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* Contact Cards */
+        .contact-card-luxury {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-card-luxury::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(201,168,76,0.05), rgba(212,96,122,0.02));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .contact-card-luxury:hover::before { opacity: 1; }
+        .contact-card-luxury:hover {
+            transform: translateY(-8px);
+            border-color: rgba(201,168,76,0.3);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,168,76,0.1);
+        }
+        .contact-icon-wrapper {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--gold), var(--rose));
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+            transition: transform 0.3s ease;
+        }
+        .contact-card-luxury:hover .contact-icon-wrapper {
+            transform: scale(1.05);
+        }
+        .info-card {
+            background: rgba(255,255,255,0.04);
+            border-left: 3px solid var(--gold);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .info-card:hover {
+            background: rgba(255,255,255,0.07);
+            transform: translateX(4px);
+        }
+        .form-input-luxury {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 0.875rem 1rem;
+            width: 100%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .form-input-luxury:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(255,255,255,0.1);
+            box-shadow: 0 0 0 3px rgba(201,168,76,0.2);
+        }
+        .form-input-luxury::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+        select.form-input-luxury option {
+            background: var(--deep);
+        }
+        .social-icon-luxury {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid rgba(201,168,76,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(240,232,255,0.7);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .social-icon-luxury:hover {
+            background: linear-gradient(135deg, var(--gold), var(--rose));
+            border-color: transparent;
+            color: white;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(201,168,76,0.35);
+        }
+        .mobile-menu-panel {
+            background: rgba(10,6,18,0.96);
+            backdrop-filter: blur(30px);
+            border-bottom: 1px solid rgba(201,168,76,0.15);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .mobile-menu-panel.open { max-height: 500px; }
+        .glow-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 8px var(--gold), 0 0 20px rgba(201,168,76,0.5);
+            display: inline-block;
+        }
+        .faq-summary {
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: 12px;
+            padding: 0.75rem;
+        }
+        .faq-summary:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        details[open] .fa-chevron-down {
+            transform: rotate(180deg);
+        }
+        .pulse-ring { animation: pulseRing 2.5s ease infinite; }
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(201,168,76,0.4); }
+            70% { box-shadow: 0 0 0 12px rgba(201,168,76,0); }
+            100% { box-shadow: 0 0 0 0 rgba(201,168,76,0); }
+        }
+        @media (max-width: 768px) {
+            .hero-contact { min-height: 50vh; margin-top: 65px; }
+        }
+    </style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Navigation (identical to homepage) -->
+<nav class="main-nav" id="mainNav">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-3 group">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-yellow-400 to-amber-600 flex items-center justify-center shadow-lg pulse-ring">
+                <i class="fas fa-crown text-white text-xs"></i>
+            </div>
+            <div><span class="font-italiana text-lg tracking-widest shimmer-text">ZEE'S BEAUTHOPIA</span></div>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+            <a href="index.html" class="nav-link-item">Home</a>
+            <a href="about.html" class="nav-link-item">About</a>
+            <a href="services.html" class="nav-link-item">Services</a>
+            <a href="contact.html" class="nav-link-item text-gold-light">Contact</a>
+            <a href="#" class="btn-primary text-white px-5 py-2.5 rounded-full text-xs font-semibold tracking-widest uppercase">Book Now</a>
+        </div>
+        <button id="menuBtn" class="md:hidden text-gray-300 focus:outline-none"><i class="fas fa-bars text-xl" id="menuIcon"></i></button>
+    </div>
+    <div id="mobileMenu" class="mobile-menu-panel md:hidden">
+        <div class="flex flex-col px-6 py-5 gap-4">
+            <a href="index.html" class="mobile-link text-sm tracking-widest uppercase text-gray-300 py-3 border-b border-white/5 flex items-center gap-3"><span class="glow-dot"></span>Home</a>
+            <a href="about.html" class="mobile-link text-sm tracking-widest uppercase text-gray-300 py-3 border-b border-white/5 flex items-center gap-3"><span class="glow-dot"></span>About</a>
+            <a href="services.html" class="mobile-link text-sm tracking-widest uppercase text-gray-300 py-3 border-b border-white/5 flex items-center gap-3"><span class="glow-dot"></span>Services</a>
+            <a href="contact.html" class="mobile-link text-sm tracking-widest uppercase text-gold-light py-3 flex items-center gap-3"><span class="glow-dot"></span>Contact</a>
+            <a href="#" class="btn-primary text-white text-center py-3 rounded-full text-xs font-semibold tracking-widest uppercase mt-2">✦ Book Appointment</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section with Beauty Background -->
+<section class="hero-contact">
+    <div class="hero-bg-image" style="background-image: url('https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?w=1600&q=80&auto=format&fit=crop');"></div>
+    <div class="hero-overlay"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 w-full py-16 md:py-20">
+        <div class="max-w-3xl text-center mx-auto">
+            <p class="section-eyebrow justify-center reveal mb-5">Let's Connect</p>
+            <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-light text-white leading-[1.1] reveal reveal-delay-1">
+                Get in <span class="shimmer-text">Touch</span>
+            </h1>
+            <p class="text-gray-300 text-lg md:text-xl leading-relaxed mt-6 max-w-2xl mx-auto reveal reveal-delay-2">
+                We'd love to hear from you! Whether you have questions, want to book an appointment, or just want to say hello — reach out anytime.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Cards Grid - Exact contact info from profile -->
+<section class="py-16 max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 stagger-children">
+        <!-- Phone Card -->
+        <div class="contact-card-luxury reveal">
+            <div class="contact-icon-wrapper"><i class="fas fa-phone-alt text-white text-2xl"></i></div>
+            <h3 class="font-display text-2xl text-white mb-2">Call / WhatsApp</h3>
+            <p class="text-gray-400 text-sm mb-3">Reach us directly for quick inquiries</p>
+            <a href="tel:0719560165" class="text-3xl font-bold shimmer-text block mb-2">071 956 0165</a>
+            <p class="text-xs text-gray-500">Mon-Sat: 9am - 6pm</p>
+            <button onclick="window.location.href='tel:0719560165'" class="btn-primary text-white px-6 py-2.5 rounded-full text-xs font-semibold tracking-wider mt-5 inline-flex items-center gap-2">Call Now <i class="fas fa-arrow-right text-xs"></i></button>
+        </div>
+
+        <!-- Email Card -->
+        <div class="contact-card-luxury reveal reveal-delay-1">
+            <div class="contact-icon-wrapper"><i class="fas fa-envelope text-white text-2xl"></i></div>
+            <h3 class="font-display text-2xl text-white mb-2">Email Us</h3>
+            <p class="text-gray-400 text-sm mb-3">Send us a message anytime</p>
+            <a href="mailto:zeniavanderwesthuizen@gmail.com" class="text-md md:text-lg font-semibold text-gold-light hover:text-gold transition break-all block mb-2">zeniavanderwesthuizen@gmail.com</a>
+            <p class="text-xs text-gray-500">We reply within 24 hours</p>
+            <button onclick="window.location.href='mailto:zeniavanderwesthuizen@gmail.com'" class="btn-primary text-white px-6 py-2.5 rounded-full text-xs font-semibold tracking-wider mt-5 inline-flex items-center gap-2">Send Email <i class="fas fa-paper-plane text-xs"></i></button>
+        </div>
+
+        <!-- Location Card -->
+        <div class="contact-card-luxury reveal reveal-delay-2">
+            <div class="contact-icon-wrapper"><i class="fas fa-map-marker-alt text-white text-2xl"></i></div>
+            <h3 class="font-display text-2xl text-white mb-2">Studio Location</h3>
+            <p class="text-gray-400 text-sm mb-2">Johannesburg & surrounding areas</p>
+            <p class="text-gold-light font-medium">📍 Mobile services available</p>
+            <p class="text-xs text-gray-500 mt-2">In-studio by appointment only</p>
+            <button class="btn-ghost px-6 py-2.5 rounded-full text-xs font-semibold tracking-wider mt-5 inline-flex items-center gap-2"><i class="fas fa-directions"></i> Get Directions</button>
+        </div>
+    </div>
+</section>
+
+<!-- Business Hours & Social Media -->
+<section class="py-8 max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-8">
+        <div class="info-card reveal">
+            <div class="flex items-center gap-3 mb-5">
+                <i class="fas fa-clock text-2xl text-gold"></i>
+                <h2 class="font-display text-2xl text-white">Business Hours</h2>
+            </div>
+            <div class="space-y-4">
+                <div class="flex justify-between items-center pb-3 border-b border-white/10"><span><i class="fas fa-calendar-day w-6 text-gold/70"></i> Monday - Friday</span><span class="font-semibold text-gold-light">9:00 AM - 6:00 PM</span></div>
+                <div class="flex justify-between items-center pb-3 border-b border-white/10"><span><i class="fas fa-calendar-week w-6 text-gold/70"></i> Saturday</span><span class="font-semibold text-gold-light">9:00 AM - 5:00 PM</span></div>
+                <div class="flex justify-between items-center pb-3 border-b border-white/10"><span><i class="fas fa-calendar-alt w-6 text-gold/70"></i> Sunday</span><span class="font-semibold text-rose-300">By appointment only</span></div>
+                <div class="flex justify-between items-center pt-2"><span><i class="fas fa-star w-6 text-gold"></i> Emergency/Call</span><span class="font-medium text-gold-light">071 956 0165</span></div>
+            </div>
+        </div>
+
+        <div class="info-card reveal reveal-delay-1">
+            <div class="flex items-center gap-3 mb-5">
+                <i class="fas fa-share-alt text-2xl text-gold"></i>
+                <h2 class="font-display text-2xl text-white">Follow Us</h2>
+            </div>
+            <p class="text-gray-400 mb-5">Stay updated with our latest styles, promotions, and beauty tips</p>
+            <div class="flex gap-4">
+                <div class="social-icon-luxury"><i class="fab fa-instagram"></i></div>
+                <div class="social-icon-luxury"><i class="fab fa-facebook-f"></i></div>
+                <div class="social-icon-luxury"><i class="fab fa-tiktok"></i></div>
+                <div class="social-icon-luxury"><i class="fab fa-whatsapp"></i></div>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/10">
+                <p class="text-sm text-gray-500"><i class="fas fa-hashtag text-gold"></i> #ZeesBeauthopia #WigTransformation #ConfidenceUnleashed</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Form + Map Section -->
+<section class="py-16 max-w-7xl mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-10">
+        <!-- Inquiry Form -->
+        <div class="glass-dark rounded-2xl p-6 md:p-8 border border-gold/20 reveal">
+            <div class="mb-6">
+                <i class="fas fa-pen-alt text-2xl text-gold mb-2"></i>
+                <h2 class="font-display text-2xl text-white">Send a Message</h2>
+                <p class="text-gray-400 text-sm">Fill out the form and we'll get back to you shortly</p>
+            </div>
+            <form id="contactForm" class="space-y-5">
+                <div>
+                    <label class="block text-gray-300 font-medium mb-2 text-sm"><i class="fas fa-user text-gold text-sm mr-1"></i> Full Name</label>
+                    <input type="text" class="form-input-luxury" placeholder="Your name" required>
+                </div>
+                <div>
+                    <label class="block text-gray-300 font-medium mb-2 text-sm"><i class="fas fa-envelope text-gold text-sm mr-1"></i> Email Address</label>
+                    <input type="email" class="form-input-luxury" placeholder="you@example.com" required>
+                </div>
+                <div>
+                    <label class="block text-gray-300 font-medium mb-2 text-sm"><i class="fas fa-phone text-gold text-sm mr-1"></i> Phone Number</label>
+                    <input type="tel" class="form-input-luxury" placeholder="071 956 0165">
+                </div>
+                <div>
+                    <label class="block text-gray-300 font-medium mb-2 text-sm"><i class="fas fa-tag text-gold text-sm mr-1"></i> Service Interested In</label>
+                    <select class="form-input-luxury">
+                        <option>Wig Selling</option>
+                        <option>Wig Styling</option>
+                        <option>Wig Revamp</option>
+                        <option>Wig Making</option>
+                        <option>Sew In</option>
+                        <option>Make-up</option>
+                        <option>General Inquiry</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-gray-300 font-medium mb-2 text-sm"><i class="fas fa-comment text-gold text-sm mr-1"></i> Message</label>
+                    <textarea rows="4" class="form-input-luxury" placeholder="Tell us about your vision or any questions..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary w-full text-white py-3 rounded-full font-semibold flex items-center justify-center gap-2"> <i class="fas fa-paper-plane"></i> Send Message</button>
+                <p class="text-xs text-gray-500 text-center mt-3"><i class="fas fa-lock text-gold"></i> Your information is safe with us</p>
+            </form>
+        </div>
+
+        <!-- Map & FAQ -->
+        <div class="space-y-6">
+            <!-- Map Elegant -->
+            <div class="glass-dark rounded-2xl p-6 border border-gold/20 reveal reveal-delay-1">
+                <div class="flex items-center gap-2 mb-4">
+                    <i class="fas fa-map-marked-alt text-2xl text-gold"></i>
+                    <h2 class="font-display text-xl text-white">Find Us</h2>
+                </div>
+                <div class="rounded-xl overflow-hidden bg-gradient-to-br from-gold/20 to-rose/20 h-56 flex flex-col items-center justify-center relative border border-gold/30">
+                    <i class="fas fa-map-pin text-5xl text-gold mb-3 drop-shadow"></i>
+                    <p class="text-white font-medium text-center px-4">📍 Johannesburg Area<br>In-studio & mobile services available</p>
+                    <p class="text-sm text-gray-400 mt-2">Exact address provided upon booking</p>
+                    <div class="absolute bottom-3 right-3 text-xs text-gray-400 bg-black/30 px-2 py-1 rounded-full"><i class="fas fa-phone-alt text-gold"></i> Call for directions</div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="glass-dark rounded-2xl p-6 border border-gold/20 reveal reveal-delay-2">
+                <div class="flex items-center gap-2 mb-5">
+                    <i class="fas fa-question-circle text-xl text-gold"></i>
+                    <h2 class="font-display text-xl text-white">Quick Answers</h2>
+                </div>
+                <div class="space-y-3">
+                    <details class="group">
+                        <summary class="faq-summary flex justify-between items-center cursor-pointer text-gray-300 font-medium"><span>Do I need to book in advance?</span><i class="fas fa-chevron-down transition-transform duration-200 text-gold"></i></summary>
+                        <p class="text-gray-400 text-sm p-3 pt-2">Yes! We recommend booking at least 48 hours in advance to secure your preferred time slot.</p>
+                    </details>
+                    <details class="group">
+                        <summary class="faq-summary flex justify-between items-center cursor-pointer text-gray-300 font-medium"><span>Do you offer mobile services?</span><i class="fas fa-chevron-down transition-transform duration-200 text-gold"></i></summary>
+                        <p class="text-gray-400 text-sm p-3 pt-2">Absolutely! We can come to your location for select services. Additional travel fee may apply.</p>
+                    </details>
+                    <details class="group">
+                        <summary class="faq-summary flex justify-between items-center cursor-pointer text-gray-300 font-medium"><span>What payment methods do you accept?</span><i class="fas fa-chevron-down transition-transform duration-200 text-gold"></i></summary>
+                        <p class="text-gray-400 text-sm p-3 pt-2">Cash, EFT, and major credit cards accepted. Deposits required for custom wig making and bridal packages.</p>
+                    </details>
+                </div>
+            </div>
+
+            <!-- Urgent Contact -->
+            <div class="bg-gradient-to-r from-gold/10 to-rose/10 rounded-2xl p-5 border border-gold/30 text-center reveal reveal-delay-3">
+                <i class="fas fa-bell text-2xl text-gold mb-2"></i>
+                <p class="text-gray-300 font-semibold">Need urgent assistance?</p>
+                <a href="tel:0719560165" class="text-gold-light font-bold text-xl block">071 956 0165</a>
+                <p class="text-xs text-gray-500 mt-1">Available for urgent inquiries during business hours</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission Statement -->
+<section class="py-12 max-w-4xl mx-auto px-6">
+    <div class="glass-dark rounded-2xl p-8 text-center border border-gold/20 reveal">
+        <i class="fas fa-quote-left text-3xl text-gold opacity-70 mb-4"></i>
+        <p class="text-gray-300 text-lg italic max-w-3xl mx-auto">"Transforming looks, empowering confidence, your wig and beauty haven. We can't wait to connect with you and bring your beauty vision to life."</p>
+        <div class="mt-5 flex justify-center gap-4 text-gold">
+            <i class="fas fa-heart"></i>
+            <i class="fas fa-crown"></i>
+            <i class="fas fa-sparkles"></i>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="border-t border-white/5 py-10 mt-8">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-gradient-to-br from-yellow-400 to-amber-600 flex items-center justify-center"><i class="fas fa-crown text-white text-xs"></i></div><span class="font-italiana text-base tracking-widest shimmer-text">ZEE'S BEAUTHOPIA</span></div>
+        <p class="text-xs text-gray-600 tracking-wider">Your one stop shop for wigs, wig styling, wig making, sew in and make-up services.</p>
+        <div class="flex gap-4 text-sm">
+            <a href="tel:0719560165" class="text-gray-500 hover:text-gold transition"><i class="fas fa-phone-alt"></i> 071 956 0165</a>
+            <a href="mailto:zeniavanderwesthuizen@gmail.com" class="text-gray-500 hover:text-gold transition"><i class="fas fa-envelope"></i> Email</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const cursor = document.getElementById('cursor');
+    const cursorRing = document.getElementById('cursorRing');
+    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+    document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; cursor.style.left = mouseX - 6 + 'px'; cursor.style.top = mouseY - 6 + 'px'; });
+    function animateRing() { ringX += (mouseX - ringX) * 0.12; ringY += (mouseY - ringY) * 0.12; cursorRing.style.left = ringX - 18 + 'px'; cursorRing.style.top = ringY - 18 + 'px'; requestAnimationFrame(animateRing); }
+    animateRing();
+    document.querySelectorAll('a, button, .contact-card-luxury, .info-card, .social-icon-luxury').forEach(el => { el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(2.5)'; cursorRing.style.transform = 'scale(1.5)'; cursorRing.style.opacity = '0.3'; }); el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; cursorRing.style.transform = 'scale(1)'; cursorRing.style.opacity = '0.6'; }); });
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+    const menuBtn = document.getElementById('menuBtn'), mobileMenu = document.getElementById('mobileMenu'), menuIcon = document.getElementById('menuIcon');
+    menuBtn.addEventListener('click', () => { const open = mobileMenu.classList.toggle('open'); menuIcon.className = open ? 'fas fa-times text-xl' : 'fas fa-bars text-xl'; });
+    document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', () => { mobileMenu.classList.remove('open'); menuIcon.className = 'fas fa-bars text-xl'; }));
+    const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.addEventListener('click', (e) => { if (!menuBtn.contains(e.target) && !mobileMenu.contains(e.target) && mobileMenu.classList.contains('open')) { mobileMenu.classList.remove('open'); menuIcon.className = 'fas fa-bars text-xl'; } });
+    
+    const form = document.getElementById('contactForm');
+    if(form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('✨ Thank you for reaching out! Zee\'s Beauthopia will respond within 24 hours. 💕');
+            form.reset();
+        });
+    }
+</script>
+</body>
+</html>
